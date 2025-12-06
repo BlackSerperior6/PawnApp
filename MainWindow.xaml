@@ -1,0 +1,84 @@
+﻿<!-- MainWindow.xaml -->
+<Window x:Class="ChessPawnApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:h="http://helix-toolkit.org/wpf"
+        Title="3D Пешка с проверкой точек" Height="800" Width="1200">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- 3D View -->
+        <h:HelixViewport3D x:Name="viewport" Grid.Column="0">
+            <h:DefaultLights/>
+            <h:GridLinesVisual3D Width="10" Length="10" MinorDistance="1" Thickness="0.01"/>
+
+            <ModelVisual3D x:Name="pawnVisual"/>
+
+            <!-- Coordinate System -->
+            <h:CoordinateSystemVisual3D/>
+        </h:HelixViewport3D>
+
+        <!-- Control Panel -->
+        <Grid Grid.Column="1" Background="#f0f0f0" Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <GroupBox Header="Управление" Margin="5">
+                <StackPanel>
+                    <Button x:Name="btnClearPoints" Content="Очистить точки" 
+                            Margin="5" Click="BtnClearPoints_Click"/>
+                    <Button x:Name="btnCheckPoints" Content="Проверить точки" 
+                            Margin="5" Click="BtnCheckPoints_Click"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Point Input -->
+            <GroupBox Header="Ввод точек" Grid.Row="1" Margin="5">
+                <StackPanel>
+                    <TextBlock Text="Точка 1:" Margin="5,5,5,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="5,0,5,5">
+                        <TextBox x:Name="txtX1" Width="60" Text="0"/>
+                        <TextBox x:Name="txtY1" Width="60" Text="0" Margin="5,0,0,0"/>
+                        <TextBox x:Name="txtZ1" Width="60" Text="0" Margin="5,0,0,0"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Точка 2:" Margin="5,5,5,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="5,0,5,5">
+                        <TextBox x:Name="txtX2" Width="60" Text="0,5"/>
+                        <TextBox x:Name="txtY2" Width="60" Text="0,5" Margin="5,0,0,0"/>
+                        <TextBox x:Name="txtZ2" Width="60" Text="0,5" Margin="5,0,0,0"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Точка 3:" Margin="5,5,5,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="5,0,5,5">
+                        <TextBox x:Name="txtX3" Width="60" Text="0"/>
+                        <TextBox x:Name="txtY3" Width="60" Text="0" Margin="5,0,0,0"/>
+                        <TextBox x:Name="txtZ3" Width="60" Text="2" Margin="5,0,0,0"/>
+                    </StackPanel>
+
+                    <Button x:Name="btnAddPoints" Content="Добавить точки на сцену" 
+                            Margin="5" Click="BtnAddPoints_Click"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Results -->
+            <GroupBox Header="Результаты" Grid.Row="2" Margin="5">
+                <TextBox x:Name="txtResults" IsReadOnly="True" 
+                         VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"
+                         Height="200" Margin="5"/>
+            </GroupBox>
+
+            <!-- Status -->
+            <StatusBar Grid.Row="3">
+                <TextBlock x:Name="txtStatus" Text="Готово"/>
+            </StatusBar>
+        </Grid>
+    </Grid>
+</Window>
